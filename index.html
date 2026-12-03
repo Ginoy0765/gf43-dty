@@ -253,7 +253,7 @@
 </defs></svg>
 <div class="wrap">
   <header style="display:flex;align-items:center;gap:10px"><div class="brand" style="flex:1;display:flex;align-items:center;gap:11px"><div class="logo">&#2351;</div>
-    <div><h1>YANTRA<span class="advbadge" id="advbadge">ADVANCED</span></h1><small><span id="appver">v28.84 &middot; 30 Nov 2026</span> &middot; <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);text-decoration:underline">Privacy</a></small></div></div><div id="hubtoggle"><button type="button" id="hub-generate" class="on" data-hub="generate" onclick="hubTab('generate')">Programming</button><button type="button" id="hub-calc" data-hub="calc" onclick="hubTab('calc')">Calculator</button></div><div id="crumb" style="display:none;align-items:center;gap:0;flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:4px;cursor:pointer"><span id="crumbName" style="font-weight:700;color:#e8eef4;font-size:16px;letter-spacing:.4px;white-space:nowrap;background:#334559;border-radius:16px;padding:10px 26px;box-shadow:inset 3px 0 0 var(--acc)"></span></div><div style="flex:1;display:flex;justify-content:flex-end;align-items:center;gap:8px"><button id="fullmodebtn" type="button" onclick="toggleFullMode()" title="Dev: switch between Simple and Full build" style="display:none;flex:none;border:1px solid var(--line);border-radius:14px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.4px;cursor:pointer;background:var(--bg2);color:var(--mut)">FULL</button><button id="helpbtn" type="button" onclick="toggleHelp()" aria-label="Field help" style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);color:var(--mut);font-size:17px;cursor:pointer;line-height:1">?</button></div></header>
+    <div><h1>YANTRA<span class="advbadge" id="advbadge">ADVANCED</span></h1><small><span id="appver">v28.85 &middot; 2 Dec 2026</span> &middot; <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--mut);text-decoration:underline">Privacy</a></small></div></div><div id="hubtoggle"><button type="button" id="hub-generate" class="on" data-hub="generate" onclick="hubTab('generate')">Programming</button><button type="button" id="hub-calc" data-hub="calc" onclick="hubTab('calc')">Calculator</button></div><div id="crumb" style="display:none;align-items:center;gap:0;flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:4px;cursor:pointer"><span id="crumbName" style="font-weight:700;color:#e8eef4;font-size:16px;letter-spacing:.4px;white-space:nowrap;background:#334559;border-radius:16px;padding:10px 26px;box-shadow:inset 3px 0 0 var(--acc)"></span></div><div style="flex:1;display:flex;justify-content:flex-end;align-items:center;gap:8px"><button id="fullmodebtn" type="button" onclick="toggleFullMode()" title="Dev: switch between Simple and Full build" style="display:none;flex:none;border:1px solid var(--line);border-radius:14px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.4px;cursor:pointer;background:var(--bg2);color:var(--mut)">FULL</button><button id="helpbtn" type="button" onclick="toggleHelp()" aria-label="Field help" style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);color:var(--mut);font-size:17px;cursor:pointer;line-height:1">?</button></div></header>
   <main>
     <!-- HOME: operations roadmap -->
     <section id="home" class="view on">
@@ -1706,6 +1706,8 @@
         <div id="mt_restartwrap" style="display:none"><label>Per-hole restart points</label><select id="mt_holerestart"><option>No</option><option>Yes</option></select><p class="note" style="text-align:left">Yes marks the start of every hole's cycle with a searchable N-number (N1, N2, N3&hellip;) and adds an M01 optional stop at the end of each hole, so the operator can restart the program from any hole via N-search. Every hole already fully retracts to Safe Z and re-reads the tool length offset (G43) before moving to the next position.</p></div>
       </div></div>
       <div class="sec mill-only"><div class="st" onclick="tog(this)">POSITIONING <span>&#9656;</span></div><div class="sb" style="display:none">
+        <div class="row2"><div><label>Thread measured from</label><select id="m_tref" onchange="mBotChg()"><option value="Top">Top face (tool side)</option><option value="Bottom">Bottom face (far side)</option></select></div><div id="mThickWrap" style="display:none"><label>Job thickness (mm)</label><input id="m_thick" type="number" value="" placeholder="e.g. 40" inputmode="decimal"></div></div>
+        <div id="mBotNote" class="note" style="text-align:left;display:none"></div>
         <div class="row2"><div><label>Start XYZ</label><select id="startxyz" onchange="updateSubs()"><option>No</option><option>Yes</option></select></div><div><label>Safe Z (mm)</label><input id="safez" type="number" value="20" inputmode="decimal"></div></div>
         <div id="startWrap" style="display:none"><div class="row3"><div><label>Start X (mm)</label><input id="start_x" type="number" value="0" inputmode="decimal"></div><div><label>Start Y (mm)</label><input id="start_y" type="number" value="0" inputmode="decimal"></div><div><label>Start Z (mm)</label><input id="start_z" type="number" value="0" inputmode="decimal"></div></div></div>
       </div></div>
@@ -1743,6 +1745,8 @@
         <button type="button" class="btn btn2" onclick="showPassTable()" style="margin-top:4px">&#9636; Pass details (per-pass table)</button>
       </div></div>
       <div class="sec turn-only"><div class="st" onclick="tog(this)">CYCLES <span>&#9656;</span></div><div class="sb" style="display:none">
+        <div class="row2"><div><label>Cutting direction</label><select id="t_cutdir" onchange="tnRevChg()"><option value="Normal">Normal (to chuck)</option><option value="Reverse">Reverse (from chuck)</option></select></div><div id="tRunWrap" style="display:none"><label>Back run-in (mm)</label><input id="t_runin" type="number" value="0" inputmode="decimal"></div></div>
+        <div id="tRevNote" class="note" style="text-align:left;display:none"></div>
         <label>Infeed type</label><select id="t_infeed" onchange="tnFirstAuto=false;updateSubs()"><option>Flank</option><option>Radial</option><option>Alternate flank</option></select>
         <div class="row2" id="tFlank"><div><label>Flank angle (deg)</label><input id="t_flank" type="number" value="30" inputmode="decimal"></div><div><label>Modified flank (deg)</label><input id="t_modflank" type="number" value="1" inputmode="decimal"></div></div>
         <div id="tOptiWrap">
@@ -2658,7 +2662,7 @@ function showFeedRules(){ensureHelpPov();
   var path=($('path')||{}).value||'Helical',dir=($('dir')||{}).value||'',teeth=Math.max(1,Math.round(num('teeth',1)));
   var side=(($('side')||{}).value==='Internal')?'Internal':'External';
   var edge=fz*Z*n,F=parseFloat(($('tmfeed')||{}).value),ep=parseFloat(($('engpct')||{}).value);
-  var hel=(path!=='Stepped'),btt=(dir==='Bottom to Top');
+  var hel=(path!=='Stepped'),btt=(millEngDir()==='Bottom to Top');
   var firstOrb=(hel&&btt&&teeth>1)?r0(F*0.75):r0(F);
   var spring=(($('spring')||{}).value==='Yes');
   var td='style="padding:3px 6px;border-top:1px solid #22384a"',th='style="padding:3px 6px;text-align:left;color:#8aa2b4"';
@@ -2721,7 +2725,7 @@ function showFeedRules(){ensureHelpPov();
   document.getElementById('hlpov').classList.add('on');}
 function closeHelp(){var _hc=document.querySelector('#hlpov .hlpcard');if(_hc)_hc.style.maxWidth='';var o=document.getElementById('hlpov');if(o)o.classList.remove('on');}
 document.addEventListener('click',function(e){if(!helpMode)return;var el=e.target;while(el&&el!==document.body){if(el.tagName==='LABEL'){e.preventDefault();e.stopPropagation();showHelp(el.textContent);return;}el=el.parentNode;}},true);
-var HELP={"thread start position z mm":{"svg": "", "text": "Z where the thread begins. The thread is cut from this Z for the thread length L (it ends at start - L). Default 0 = thread starts at the face. Example: -10 with L=20 cuts from Z-10 to Z-30. The approach/retract clearance above the face and the Safe positions are not moved."},"opti threading":{"svg": "", "text": "Chip-breaking thread turning. Each roughing pass is written as chained G32/G33 blocks whose X moves in and out along Z, so the chip breaks instead of forming a long coil. Not available for taper threads or multi-start threads."},"opti style":{"svg": "", "text": "<b>Sandvik</b>: symmetric triangle wave copied from Sandvik CoroPlus OptiThreading — the wave tops pull back above the previous pass by a pitch-scaled air gap; wavelength alternates N and N÷2 threads; modified-flank infeed is forced. Strong chip break, peak chip about 2× the DOC.<br><b>Sawtooth</b>: slow ramp in, quick retract into air every N threads; each pass is shifted by the retract length so nothing is skipped. Lower, steadier load (peak chip about 1.2–1.5× the DOC)."},"thread code":{"svg": "", "text": "The threading word used for the wave blocks. G32 for Fanuc-style controls, G33 for Siemens-style and others. Each block moves X and Z together with F = lead."},"break every threads":{"svg": "", "text": "How many thread turns between chip breaks (the wavelength). Smaller = shorter chips but more retracts and higher peak load; larger = smoother motion, longer chips. Default 2 (Sawtooth), 4 (Sandvik)."},"air gap mm":{"svg": "", "text": "Sawtooth only. How far (radial) the quick retract climbs above the previous pass depth, so the tool is really out of the cut for a moment. 0 = the chip only thins to zero at a point. Default 0.05 mm."},"retract length threads":{"svg": "", "text": "Sawtooth only. Length of the quick retract along Z, in thread turns (0.25 = a quarter turn). It is lengthened automatically if the move would be steeper than 30°, and limited to 1/3 of the wave."},
+var HELP={"thread measured from":{"svg": "", "text": "<b>Top face</b>: normal - the thread starts at the face the tool comes from (Z0). <b>Bottom face</b>: the thread is at the far side of the job and is read from the bottom face (size, taper large end, hand, length). The tool comes down from the top through the pre-hole; the program is the same thread turned over, so hand, climb and feeds stay identical. Tool axis Z- and Fanuc / Siemens / Haas only."},"job thickness mm":{"svg": "", "text": "Bottom face only. Distance from the top face (Z0) to the bottom face. Example 40 -> bottom face Z-40; with L=16 the thread runs from Z-40 up to Z-24."},"cutting direction":{"svg": "", "text": "<b>Normal</b>: thread cut towards the chuck (from the front face inwards). <b>Reverse</b>: each pass starts behind the thread end and cuts out towards the front, throwing the chips away from the chuck. Reverse sets the spindle automatically (RH = M04, LH = M03) with the tool mounted inverted; thread hand, diameter D and taper are still as seen from the FRONT. Not available with Opti threading or Specials."},"back run-in mm":{"svg": "", "text": "Reverse only. How far behind the thread end the tool starts each pass (inside the relief groove). The tool needs a short distance to reach thread speed; with 0 the first part of the thread at the back can have a pitch error. Use 1-2 pitches if the groove allows. Default 0."},"thread start position z mm":{"svg": "", "text": "Z where the thread begins. The thread is cut from this Z for the thread length L (it ends at start - L). Default 0 = thread starts at the face. Example: -10 with L=20 cuts from Z-10 to Z-30. The approach/retract clearance above the face and the Safe positions are not moved."},"opti threading":{"svg": "", "text": "Chip-breaking thread turning. Each roughing pass is written as chained G32/G33 blocks whose X moves in and out along Z, so the chip breaks instead of forming a long coil. Not available for taper threads or multi-start threads."},"opti style":{"svg": "", "text": "<b>Sandvik</b>: symmetric triangle wave copied from Sandvik CoroPlus OptiThreading — the wave tops pull back above the previous pass by a pitch-scaled air gap; wavelength alternates N and N÷2 threads; modified-flank infeed is forced. Strong chip break, peak chip about 2× the DOC.<br><b>Sawtooth</b>: slow ramp in, quick retract into air every N threads; each pass is shifted by the retract length so nothing is skipped. Lower, steadier load (peak chip about 1.2–1.5× the DOC)."},"thread code":{"svg": "", "text": "The threading word used for the wave blocks. G32 for Fanuc-style controls, G33 for Siemens-style and others. Each block moves X and Z together with F = lead."},"break every threads":{"svg": "", "text": "How many thread turns between chip breaks (the wavelength). Smaller = shorter chips but more retracts and higher peak load; larger = smoother motion, longer chips. Default 2 (Sawtooth), 4 (Sandvik)."},"air gap mm":{"svg": "", "text": "Sawtooth only. How far (radial) the quick retract climbs above the previous pass depth, so the tool is really out of the cut for a moment. 0 = the chip only thins to zero at a point. Default 0.05 mm."},"retract length threads":{"svg": "", "text": "Sawtooth only. Length of the quick retract along Z, in thread turns (0.25 = a quarter turn). It is lengthened automatically if the move would be steeper than 30°, and limited to 1/3 of the wave."},
 "spindle rpm s":{"svg": "", "text": "Spindle speed the program will use (the S word). Type it directly and Vc follows (Vc = π × d × RPM / 1000); or change Vc and RPM follows. It is capped by Max RPM. Changing the material, stability, tool diameter or tooth count puts RPM back to automatic."},
 "feed f mm min":{"svg": "", "text": "Programmed feed (the F word) for the full-depth thread pass, on the tool-centre path: F = fz × flutes × RPM × (D − d) / D for an internal thread (external and Tool OD use the engine's own ratio). Type it directly and fz follows; change fz, Vc or RPM and F follows. Earlier passes are proportionally lower, and entry / RCTF reductions apply on top, so other F values in the program are normal."},
 "insert length":{"svg": "", "text": "Length of the Heli-Coil insert as a multiple of the nominal diameter: 1D, 1.5D, 2D, 2.5D or 3D. 1.5D is the usual general-purpose choice; use longer inserts in soft materials such as aluminium."},
@@ -3828,10 +3832,10 @@ function _autoCycle(prog){try{
           var nIdle=0;for(var q=0;q<cums.length;q++){if(cums[q]>TD-1e-4)nIdle++;}nIdle=Math.max(0,nIdle-1);
           var newc=_autoBuildCums(d1,TD);
           var Zp1=Zstart;if(passes[0].appr){var mz=passes[0].appr.match(/Z(-?[\d.]+)/);if(mz)Zp1=parseFloat(mz[1]);}var _tz=(cums[0]>1e-9)?(Zstart-Zp1)/cums[0]:0;
-          var tmpl=passes[0].g92;var _alt=($('t_infeed')&&$('t_infeed').value==='Alternate flank');
-          for(var c2=0;c2<newc.length;c2++){var cc=newc[c2];var xf=internal?(minor+2*cc):(major-2*cc);var zf=(_alt&&(c2%2===1))?(Zstart-_tz*(2*TD-cc)):(Zstart-_tz*cc);out.push('G00 Z'+_tnFmt(zf));out.push(tmpl.replace(/X-?[\d.]+/,'X'+_tnFmt(xf)));}
+          var tmpl=passes[0].g92;/* U-REVERSE: taper R per pass = R0 x (Zend - Zpass)/(Zend - Zpass0) so every rebuilt pass stays on the cone */var _rv=(typeof tnRev==='function'&&tnRev());var _mR=tmpl.match(/\bR(-?[\d.]+)/),_mZe=tmpl.match(/\bZ(-?[\d.]+)/);var _R0=_mR?parseFloat(_mR[1]):0,_Ze=_mZe?parseFloat(_mZe[1]):0;var _revR=function(ln,zp){if(!_rv||!_mR||Math.abs(_Ze-Zp1)<1e-9)return ln;var r=_R0*(_Ze-zp)/(_Ze-Zp1);return ln.replace(/\bR-?[\d.]+/,'R'+(Math.round(r*10000)/10000));};var _alt=($('t_infeed')&&$('t_infeed').value==='Alternate flank');
+          for(var c2=0;c2<newc.length;c2++){var cc=newc[c2];var xf=internal?(minor+2*cc):(major-2*cc);var zf=(_alt&&(c2%2===1))?(Zstart-_tz*(2*TD-cc)):(Zstart-_tz*cc);out.push('G00 Z'+_tnFmt(zf));out.push(_revR(tmpl.replace(/X-?[\d.]+/,'X'+_tnFmt(xf)),zf));}
           var xfull=internal?(minor+2*TD):(major-2*TD);
-          for(var idl=0;idl<nIdle;idl++){var zfi=Zstart-_tz*TD;out.push('G00 Z'+_tnFmt(zfi));out.push(tmpl.replace(/X-?[\d.]+/,'X'+_tnFmt(xfull)));}
+          for(var idl=0;idl<nIdle;idl++){var zfi=Zstart-_tz*TD;out.push('G00 Z'+_tnFmt(zfi));out.push(_revR(tmpl.replace(/X-?[\d.]+/,'X'+_tnFmt(xfull)),zfi));}
         }
         i=j;handled=true;
       }
@@ -3917,7 +3921,7 @@ var TM_STYLES={'2':{mcode:'M03',teeth:3,dir:'Bottom to Top',path:'Helical',brepa
    set (manually, via AUTO, or via a tmStyle preset) so the field starts
    correct — but it stays a plain editable dropdown afterward, same as
    every other soft-defaulted field this session. */
-function _entryStyleDefault(){if(entryEdited)return;var pm=$('path'),d=$('dir'),e=$('entry');if(!pm||!d||!e)return;if(pm.value==='Stepped'){e.value='45';return;}e.value=(d.value==='Top to Bottom')?'Old':'45';}function applyTmStyle(){var sel=$('tmStyle');if(!sel)return;var st=TM_STYLES[sel.value];var hint=$('tmStyleHint');if(!st){if(hint)hint.textContent='Manual \u2014 set each cell yourself.';return;}_tmSetV('mcode',st.mcode);_tmSetV('dir',st.dir);_tmSetV('path',st.path);if('teeth' in st)_tmSetV('teeth',st.teeth);try{_entryStyleDefault();}catch(e){}if('entry' in st)_tmSetV('entry',st.entry);_tmSetV('brepass',st.brepass);if(st.brepass==='Yes'){if('repp' in st)_tmSetV('repp',st.repp);if('repoff' in st)_tmSetV('repoff',st.repoff);}try{updateSubs();}catch(e){}try{if(typeof matChange==='function')matChange();}catch(e){}try{if(typeof updateTeeth==='function')updateTeeth();}catch(e){}try{if(typeof recalc==='function')recalc();}catch(e){}try{if(typeof renderPassPcts==='function')renderPassPcts();}catch(e){}try{if(typeof fdUpd==='function')fdUpd();}catch(e){}if(hint){var msg='Applied: '+sel.options[sel.selectedIndex].text;msg+='  \u2014 taper: set by Dia diff at end of thread.';if(st.brepass==='Yes')msg+='  Repass +'+st.repoff+' mm dia (edit 0.02\u20130.05).';if(st.path==='Stepped')msg+='  Teeth from insert length \u00f7 pitch.';hint.textContent=msg;}}
+function _entryStyleDefault(){if(entryEdited)return;var pm=$('path'),d=$('dir'),e=$('entry');if(!pm||!d||!e)return;if(pm.value==='Stepped'){e.value='45';return;}e.value=(millEngDir()==='Top to Bottom')?'Old':'45';}function applyTmStyle(){var sel=$('tmStyle');if(!sel)return;var st=TM_STYLES[sel.value];var hint=$('tmStyleHint');if(!st){if(hint)hint.textContent='Manual \u2014 set each cell yourself.';return;}_tmSetV('mcode',st.mcode);_tmSetV('dir',mBottom()?_invDir(st.dir):st.dir);_tmSetV('path',st.path);if('teeth' in st)_tmSetV('teeth',st.teeth);try{_entryStyleDefault();}catch(e){}if('entry' in st)_tmSetV('entry',st.entry);_tmSetV('brepass',st.brepass);if(st.brepass==='Yes'){if('repp' in st)_tmSetV('repp',st.repp);if('repoff' in st)_tmSetV('repoff',st.repoff);}try{updateSubs();}catch(e){}try{if(typeof matChange==='function')matChange();}catch(e){}try{if(typeof updateTeeth==='function')updateTeeth();}catch(e){}try{if(typeof recalc==='function')recalc();}catch(e){}try{if(typeof renderPassPcts==='function')renderPassPcts();}catch(e){}try{if(typeof fdUpd==='function')fdUpd();}catch(e){}if(hint){var msg='Applied: '+sel.options[sel.selectedIndex].text;msg+='  \u2014 taper: set by Dia diff at end of thread.';if(st.brepass==='Yes')msg+='  Repass +'+st.repoff+' mm dia (edit 0.02\u20130.05).';if(st.path==='Stepped')msg+='  Teeth from insert length \u00f7 pitch.';hint.textContent=msg;}}
 /* ===== AUTO cycle: page (requirement + tool type) overriding tool, cycle & parameters ===== */
 var autoActive=false;
 /* U-NO-SILENT-AUTO-LOCK: 'autoActive' is a sticky, browser-wide flag (saved to
@@ -3980,7 +3984,7 @@ function applyAuto(){
   } else {
     teeth=null;mcode='M03';dir=dirXOR;engred=null;path='Stepped';
   }
-  if(teeth!=null){_tmSetV('teeth',teeth);}_tmSetV('path',path);_tmSetV('dir',dir);if(mcode)_tmSetV('mcode',mcode);/* U-ENGFEED: AUTO no longer writes/locks engagement feed - field shows the rule default (engpctRefresh) and stays editable */
+  if(teeth!=null){_tmSetV('teeth',teeth);}_tmSetV('path',path);_tmSetV('dir',mBottom()?_invDir(dir):dir);if(mcode)_tmSetV('mcode',mcode);/* U-ENGFEED: AUTO no longer writes/locks engagement feed - field shows the rule default (engpctRefresh) and stays editable */
   _tmSetV('stab',stab);
   try{_entryStyleDefault();}catch(e){}
   /* U-TEETH-EDIT: 'single' locks teeth=1, '3m03'/'3m04' lock teeth=3 (real
@@ -4008,7 +4012,7 @@ function openAuto(){var m=$('autoModal');if(!m)return;m.style.display='flex';if(
 function closeAuto(){var m=$('autoModal');if(m)m.style.display='none';}
 function autoApply(){autoActive=true;autoAppliedThisJob=true;_autoSave();applyAuto();_autoBtn();setTimeout(closeAuto,120);}
 function _autoManualDefaults(){
-  _tmSetV('path','Helical');_tmSetV('dir','Top to Bottom');_tmSetV('stab',50);
+  _tmSetV('path','Helical');_tmSetV('dir',mBottom()?'Bottom to Top':'Top to Bottom');_tmSetV('stab',50);
   _tmSetV('mcode','M03');try{engpctReset();}catch(e){}
   _tmSetV('thtaper','None');_tmSetV('diadiff',0);_tmSetV('taperdeg',0);
   try{_entryStyleDefault();}catch(e){}
@@ -4046,7 +4050,7 @@ function updateTeeth(){var il=$('insl'),tt=$('teeth');if(!il||!tt)return;
    Defaults mirror thread_mill.py: Helical BTT 50 / TTB 100, Stepped 75, Stepped single axial band 33.
    engpct_ed (hidden) = '1' when operator-typed; saved/restored with the job like any other field. */
 function engpctDefault(){var pm=$('path'),d=$('dir');var st=!!(pm&&pm.value==='Stepped');
-  if(!st)return (d&&d.value==='Top to Bottom')?100:50;
+  if(!st)return (millEngDir()==='Top to Bottom')?100:50;
   var N=Math.max(1,Math.round(num('teeth',1))),P=num('P',0),L=num('L',0),ns=Math.max(1,Math.round(num('starts',1)));
   var cov=(N-1)*P+ns*P;return (P>0&&L>0&&L<=cov+1e-9)?33:75;}
 function engpctEdited(){var h=$('engpct_ed'),e=$('engpct');return !!(h&&h.value==='1'&&e&&e.value.trim()!=='');}
@@ -4061,6 +4065,32 @@ function engpctReset(){var h=$('engpct_ed');if(h)h.value='0';var e=$('engpct');i
   ['input','change'].forEach(function(t){document.addEventListener(t,function(ev){var x=ev.target;if(x&&x.id&&ids[x.id])setTimeout(function(){try{engpctRefresh();}catch(_){}} ,0);},true);});
   engpctRefresh();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else setTimeout(wire,0);})();
+/* U-BOTTOM (v28.85, 2 Dec 2026): Thread Milling 'Thread measured from: Bottom face'. The thread (D, taper, hand, L) is
+   generated as usual from its own face, then the WHOLE toolpath is turned over 180 deg about X and moved to the bottom face
+   (Z -> -thickness - z, Y/J -> -Y/-J about start Y, G02<->G03, G41<->G42). A proper rotation keeps thread hand, climb and
+   feeds identical. Clearance Z (>= Safe Z), tool call and retract are not moved. Direction field = REAL machine direction;
+   the engine gets the opposite (millEngDir). */
+function mBottom(){var e=$('m_tref');return !!(e&&e.value==='Bottom');}
+function _invDir(v){return v==='Top to Bottom'?'Bottom to Top':(v==='Bottom to Top'?'Top to Bottom':v);}
+function millEngDir(){var d=($('dir')||{}).value||'Top to Bottom';return mBottom()?_invDir(d):d;}
+function mBotUI(){var b=mBottom();if($('mThickWrap'))$('mThickWrap').style.display=b?'':'none';var n=$('mBotNote');if(n){n.style.display=b?'':'none';var T=num('m_thick',0);
+  n.innerHTML='<b>Bottom face:</b> thread size, taper, hand and length are read from the bottom face'+(T>0?(' (Z-'+T+'); thread from Z-'+T+' up to Z-'+(Math.round((T-num('L',0))*1000)/1000)):'')+'. The tool comes from the top through the pre-hole &mdash; the cutter must pass through it. Direction = the real direction on the machine (RH internal, M03, climb = Top to Bottom).';}}
+function mBotChg(){var d=$('dir');if(d)d.value=_invDir(d.value);/* keep the same cut (climb/conventional) when the face is switched */try{_entryStyleDefault();}catch(e){}try{engpctRefresh();}catch(e){}mBotUI();}
+function mBottomXform(prog,sx,sy,sz,safez){var T=num('m_thick',0);if(!(T>0))throw new Error('Bottom face: enter the Job thickness (mm).');
+  var neg=function(v){return v.charAt(0)==='-'?v.slice(1):(parseFloat(v)===0?v:'-'+v);};
+  var fm=function(v,src){var dp=Math.max(1,((src.split('.')[1])||'').length);var r=v.toFixed(dp);if(parseFloat(r)===0)r=(0).toFixed(dp);return r;};
+  var abs=true;return prog.split('\n').map(function(ln){var t=ln.trim();
+    if(t===''||t.charAt(0)==='('||t.charAt(0)===';'||t.charAt(0)==='%'||/^O\d/.test(t))return ln;
+    var cm=ln.search(/[(;]/);var code=cm>=0?ln.slice(0,cm):ln,rest=cm>=0?ln.slice(cm):'';
+    if(/\bG91\b/.test(code))abs=false;if(/\bG90\b/.test(code))abs=true;
+    if(/\bG(28|30|53)\b/.test(code))return ln;
+    code=code.replace(/\bZ(-?\d*\.?\d+)/g,function(m,v){if(!abs)return 'Z'+neg(v);var z=parseFloat(v);if(z-sz>=safez-1e-6)return m;return 'Z'+fm(sz-T-(z-sz),v);});
+    code=code.replace(/\bY(-?\d*\.?\d+)/g,function(m,v){if(!abs)return 'Y'+neg(v);return 'Y'+fm(2*sy-parseFloat(v),v);});
+    code=code.replace(/\bJ(-?\d*\.?\d+)/g,function(m,v){return 'J'+neg(v);});
+    code=code.replace(/\bG0?([23])\b/g,function(m,a){return m.replace(a,a==='2'?'3':'2');});
+    code=code.replace(/\bG4([12])\b/g,function(m,a){return 'G4'+(a==='1'?'2':'1');});
+    return code+rest;}).join('\n');}
+(function(){function w(){var t=$('m_thick'),L=$('L');[t,L].forEach(function(e){if(e&&!e._botW){e._botW=1;e.addEventListener('input',mBotUI);}});mBotUI();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',w);else setTimeout(w,0);})();
 /* U-FZPATH (v28.82): switching Helical <-> Stepped re-derives Fz (teeth reduction on/off) and Feed F. */
 function fzPathRefresh(){try{if(window._yaRestoringThread)return;/* reopening a saved program keeps its saved Fz */fzEdited=false;var r=computeVcFz(num('stab',50));if($('fz')&&num('d',0)>0)$('fz').value=(r.fz>0)?r.fz.toFixed(3):'';recalc();}catch(e){}}
 function updateSubs(){
@@ -4969,6 +4999,7 @@ function _threadHdrComment(withCutter){
   parts.push('P='+_n(num('P',0)));
   parts.push('L='+_n(num('L',0)));
   if(!withCutter){var _zs=(typeof tnZs==='function')?tnZs():0;if(_zs!==0)parts.push('ZS='+_n(_zs));}
+  if(withCutter&&typeof mBottom==='function'&&mBottom())parts.push('FROM BOTTOM FACE Z-'+_n(num('m_thick',0)));
   if(withCutter)parts.push('d='+_n(num('d',0)));
   var sideEl=$('side'); parts.push((sideEl&&sideEl.value==='Internal')?'INT':'EXT');
   var _op=(typeof _threadUser==='function'?_threadUser():'');if(_op)parts.push('User - '+_op);
@@ -5150,7 +5181,7 @@ async function genMill(){
   var brepass=(!LOCK_ADV)&&$('brepass').value==='Yes';
   var toolOD=(!LOCK_ADV)&&($('toolpath')&&$('toolpath').value.indexOf('OD')>=0);var toffY=$('toff').value==='Yes';
   var pcts=buildPcts();
-  var P0={D:D,L:L,P:P,d:d,Z:num('Z',1),Vc:Vc,fz:fz,hand:$('hand').value,direction:$('dir').value,mode:$('path').value,
+  var P0={D:D,L:L,P:P,d:d,Z:num('Z',1),Vc:Vc,fz:fz,hand:$('hand').value,direction:millEngDir(),mode:$('path').value,
     num_passes:pcts.length,pcts:pcts,repass_pitches:(brepass?Math.max(1,Math.round(num('repp',1))):0),repass_offset:num('repoff',0),num_teeth:teeth,
     bottom_offset:toff,spindle:(LOCK_ADV?'M03':$('mcode').value),dia_end_offset:toff,minor:minor,entry_style:(internal?(LOCK_ADV?'Old':$('entry').value):(LOCK_ADV?'90':$('entry').value)),
     num_starts:Math.max(1,Math.round(num('starts',1))),entry_feed_pct:((!LOCK_ADV&&engpctEdited()&&num('engpct',0)>0)?Math.max(5,Math.min(100,num('engpct',0))):null),max_rpm:(LOCK_ADV?5000:num('maxrpm',5000)),
@@ -5159,8 +5190,9 @@ async function genMill(){
     rctf_strength:(LOCK_ADV?0:num('rctf',0)/100),control:$('ctrl').value,safez:num('safez',20),sx:sX,sy:sY,sz:sZ,toolaxis:tax,tnum:(toffY?num('tool_t',1):1),hnum:(toffY?num('tool_h',1):1),dnum:(toffY?num('tool_d',1):1),taper_arcs:(LOCK_ADV?4:num('taparcs',4)),feed_teeth:teeth};
   try{
     
+    if(mBottom()){var _ctl=$('ctrl').value;if(tax!=='Z-')throw new Error('Bottom face: only tool axis Z- is supported.');if(/Heidenhain|Turn-mill/.test(_ctl))throw new Error('Bottom face: not available for '+_ctl+' yet - use Fanuc, Siemens or Haas.');if(!(num('m_thick',0)>0))throw new Error('Bottom face: enter the Job thickness (mm).');}
     var _m=await apiPost('/mill/program',P0); var prog=_m.program, t=_m.seconds;lastCycleSec=t;
-    prog=tnPostMill(prog);prog=tnMillPattern(prog);
+    prog=tnPostMill(prog);if(mBottom())prog=mBottomXform(prog,sX,sY,sZ,num('safez',20));prog=tnMillPattern(prog);
     prog=applyHeader(prog,($('msg')?$('msg').value.trim():''),($('username')?$('username').value.trim():''));prog=_applyThreadHdr(prog,true);if($('subprog')&&$('subprog').value==='Yes')prog=applySubprogram(prog);
     var _tmExtra=[];if(brepass){var _rpTxt='Bottom repass '+Math.max(1,Math.round(num('repp',1)))+'p';var _ro=num('repoff',0);if(_ro>0)_rpTxt+=' +'+_ro+' mm dia';_tmExtra.push(_rpTxt);}
     /* U-LIVE-FOOTER: show the same footer block a saved file carries as a
@@ -5216,7 +5248,7 @@ function buildTaperPreturn(){
   return L.join('\n');
 }
 /* ===== Opti threading (v28.76): chip-breaking G32/G33 wave passes, built server-side (/turn/opti) ===== */
-function optiAllowed(){var tp=$('t_thtaper');var ns=Math.max(1,Math.round(num('starts',1)));return (!tp||tp.value==='None')&&ns===1;}
+function optiAllowed(){var tp=$('t_thtaper');var ns=Math.max(1,Math.round(num('starts',1)));return (!tp||tp.value==='None')&&ns===1&&!tnRev();}
 function optiOn(){var o=$('t_opti');return !!(o&&o.value==='On'&&optiAllowed());}
 function optiStyleChg(){var st=$('t_optistyle'),n=$('t_optin');if(st&&n&&n.dataset.ed!=='1')n.value=(st.value==='Sandvik')?'4':'2';optiVis();}
 function optiVis(){var w=$('tOptiWrap');if(!w)return;var ok=optiAllowed();w.style.display=ok?'':'none';var o=$('t_opti');if(!ok&&o&&o.value!=='Off')o.value='Off';
@@ -5255,6 +5287,16 @@ function tnZStart(prog){var zs=tnZs();if(!zs)return prog;var sz=num('t_safez',5)
     code=code.replace(/\bZ(-?\d*\.?\d+)/g,function(m,v){var z=parseFloat(v);if(zs<0&&z>sz+1e-9)return m;var dp=Math.max(3,(v.split('.')[1]||'').length);var r=(z+zs).toFixed(dp);if(parseFloat(r)===0)r=(0).toFixed(dp);return 'Z'+r;});
     return code+rest;}).join('\n');}
 (function(){function w(){var L=$('L');if(L&&!L._zsN){L._zsN=1;L.addEventListener('input',tnZsNote);}tnZsNote();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',w);else setTimeout(w,0);})();
+/* U-REVERSE (v28.85, 2 Dec 2026): Thread Turning reverse cut (away from chuck). Engine params reverse/back_runin are
+   sent ONLY when Reverse is on. Spindle auto: Reverse+RH=M04, Reverse+LH=M03 (tool inverted); hand stays as seen from front.
+   Not with Opti or Specials. */
+function tnRev(){var e=$('t_cutdir');return !!(e&&e.value==='Reverse');}
+function tnRevUI(){var r=tnRev();if($('tRunWrap'))$('tRunWrap').style.display=r?'':'none';var n=$('tRevNote');if(n){n.style.display=r?'':'none';
+  n.innerHTML='<b>Reverse:</b> each pass starts behind the thread end (minus Back run-in) and cuts out towards the front. Spindle set to <b>'+((($('hand')||{}).value==='LH')?'M03':'M04')+'</b> with the tool inverted; thread hand and taper stay as seen from the front. With run-in 0 the tool speeds up inside the material &mdash; leave a relief groove and use 1&ndash;2 pitches where possible.';}
+  try{optiVis();}catch(e){}}
+function tnRevSpindle(){var m=$('t_mcode');if(!m)return;if(tnRev())m.value=((($('hand')||{}).value==='LH')?'M03':'M04');else m.value='M03';}
+function tnRevChg(){tnRevSpindle();tnRevUI();}
+(function(){function w(){var h=$('hand');if(h&&!h._revH){h._revH=1;h.addEventListener('change',function(){if(tnRev()){tnRevSpindle();tnRevUI();}});}tnRevUI();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',w);else setTimeout(w,0);})();
 async function genTurn(){
   if(!pyReady){notReady();return;}
   var internal=$('side').value==='Internal';
@@ -5269,9 +5311,10 @@ async function genTurn(){
     infeed:(LOCK_ADV?'Flank':$('t_infeed').value),flank_angle:(LOCK_ADV?29:Math.max(0,num('t_flank',30)-num('t_modflank',1))),
     zone_transition:($('t_trans')?$('t_trans').value.toLowerCase():'degressive'),pct_reduce:num('t_pctred',20),pct_anchor:($('t_pctanchor')?$('t_pctanchor').value:'first'),num_starts:Math.max(1,Math.round(num('starts',1))),
     max_rpm:num('t_maxrpm',5000),start_angle:(LOCK_ADV?0:num('t_startang',0))};
+  if(tnRev()){P0.reverse=true;P0.back_runin=Math.max(0,num('t_runin',0));}
   try{
     
-    var _sp=spActive();var _sr0=$('sp_res');if(_sr0)_sr0.innerHTML='';
+    var _sp=spActive();var _sr0=$('sp_res');if(_sr0)_sr0.innerHTML='';if(_sp&&tnRev())throw new Error('Reverse cutting is not available for Specials yet - set Cutting direction to Normal.');
     var _tr=_sp?await spCall(P0,D,minor):await apiPost('/turn/program',P0); var res=_tr.result;lastCycleSec=res[1];
     var _tt=($('t_toff')&&$('t_toff').value==='Yes'&&$('t_tool'))?$('t_tool').value.trim():'0101';var prog=res[0].replace('T0101','T'+_tt);prog=tnPostTurn(prog,_sp);var _oi=null;if(!_sp&&optiOn()){var _or=await optiApply(prog);prog=_or.program;_oi=_or.info;}var _tpb=(!_sp&&typeof buildTaperPreturn==='function')?buildTaperPreturn():null;if(_tpb)prog=prog.replace('N1 G40 G99',_tpb+'\nG40 G99');prog=tnZStart(prog);prog=applyHeader(prog,($('t_msg')?$('t_msg').value.trim():''),($('t_username')?$('t_username').value.trim():''));prog=_applyThreadHdr(prog);if($('t_subprog')&&$('t_subprog').value==='Yes')prog=applySubprogram(prog);
     _tmLiveFooterExtra=null;_tmLiveFooterOn=true;
@@ -5456,8 +5499,8 @@ function yaMajorDiaEl(){var row=document.getElementById('dInchRow');var din=docu
 function yaWireOne(id,srcId){var e=document.getElementById(id);if(!e||e._yaFlow)return;e._yaFlow=1;var go=function(){if(typeof progMode==='undefined'||progMode!=='new')return;if(!e.value||e.value==='')return;if(id==='size'&&/manual/i.test(e.value)){yaFocusOpen(yaMajorDiaEl());return;}if(/^—/.test(e.value))return;var ne=yaAfter(srcId);if(ne)yaFocusOpen(ne);else{try{e.blur();}catch(x){}}};if(e.tagName==='SELECT')e.addEventListener('change',go);else e.addEventListener('keydown',function(ev){var isEnter=(ev.key==='Enter'||ev.keyCode===13);var isTab=(ev.key==='Tab'||ev.keyCode===9)&&!ev.shiftKey;if(!(isEnter||isTab))return;if(typeof progMode==='undefined'||progMode!=='new')return;if(!e.value||String(e.value).trim()===''){return;}var ne=yaAfter(srcId);if(ne){ev.preventDefault();yaFocusOpen(ne);}else{ev.preventDefault();try{e.blur();}catch(x){}}});}
 function yaFlowWire(order){YA_ORDER=order;order.forEach(function(id){yaWireOne(id,id);});['psel','tpi','pother','tpiother'].forEach(function(pid){yaWireOne(pid,'P');});['D','Dinch'].forEach(function(did){var de=document.getElementById(did);if(!de||de._yaFlowD)return;de._yaFlowD=1;de.addEventListener('keydown',function(ev){var isEnter=(ev.key==='Enter'||ev.keyCode===13);var isTab=(ev.key==='Tab'||ev.keyCode===9)&&!ev.shiftKey;if(!(isEnter||isTab))return;if(typeof progMode==='undefined'||progMode!=='new')return;if(!de.value||String(de.value).trim()==='')return;var L=document.getElementById('L');if(L){ev.preventDefault();yaFocusOpen(L);}});});}
 function yaThreadFocus(){try{var o=yaThreadOrder();yaFlowWire(o);if(window._tmSuppressFocus){window._tmSuppressFocus=false;return;}var pv=document.getElementById('prog');var vis=pv&&pv.offsetParent!==null;if(!vis)return;var f0=yaResolve(o[0]);if(f0)setTimeout(function(){yaFocusOpen(f0);},120);}catch(e){}}
-var TURN_JOB_IDS=['t_infeed','t_trans','t_first','t_e100','t_idle','t_pctred','t_pctanchor','t_flank','t_modflank','t_zone','t_req','t_startang','t_presize','tp_len','t_thtaper','t_taperdeg','t_diadiff','t_safex','t_safez','t_pos1','t_pos2x','t_pos2z','t_zstart','t_subprog','t_toff','t_tool','t_cool','t_coolcustom','t_mcode','t_shank','t_stab','t_vc','t_majadj','t_opti','t_optistyle','t_opticode','t_optin','t_optigap','t_optiret'];
-var MILL_JOB_IDS=['passes','spring','eqvol','rctf','path','dir','sstyle','entry','engpct','engpct_ed','thtaper','taparcs','taperdeg','diadiff','brepass','repp','repoff','subprog','startxyz','safez','start_x','start_y','start_z','toolpath','entryang','insl','mcode','toff','tool_t','tool_h','tool_d','stab','vc','majadj'];
+var TURN_JOB_IDS=['t_infeed','t_trans','t_first','t_e100','t_idle','t_pctred','t_pctanchor','t_flank','t_modflank','t_zone','t_req','t_startang','t_presize','tp_len','t_thtaper','t_taperdeg','t_diadiff','t_safex','t_safez','t_pos1','t_pos2x','t_pos2z','t_zstart','t_cutdir','t_runin','t_subprog','t_toff','t_tool','t_cool','t_coolcustom','t_mcode','t_shank','t_stab','t_vc','t_majadj','t_opti','t_optistyle','t_opticode','t_optin','t_optigap','t_optiret'];
+var MILL_JOB_IDS=['passes','spring','eqvol','rctf','path','dir','sstyle','entry','engpct','engpct_ed','m_tref','m_thick','thtaper','taparcs','taperdeg','diadiff','brepass','repp','repoff','subprog','startxyz','safez','start_x','start_y','start_z','toolpath','entryang','insl','mcode','toff','tool_t','tool_h','tool_d','stab','vc','majadj'];
 function _resetDef(id){var el=$(id);if(!el)return;if(el.tagName==='SELECT'){var set=false;for(var i=0;i<el.options.length;i++){if(el.options[i].defaultSelected){el.selectedIndex=i;set=true;break;}}if(!set&&el.options.length)el.selectedIndex=0;}else if('defaultValue' in el){el.value=el.defaultValue;}}
 function refreshJobDefaults(){try{TURN_JOB_IDS.forEach(_resetDef);}catch(e){}try{MILL_JOB_IDS.forEach(_resetDef);}catch(e){}try{tnAutoOn=true;tnAutoMode='Standard';tnFirstAuto=true;if($('tnAutoReq'))$('tnAutoReq').value='Standard';}catch(e){}try{tnAutoUI();}catch(e){}try{updateSubs();}catch(e){}try{if($('mat'))$('mat').value='Stainless 316 austenitic';}catch(e){}try{matChange(true);}catch(e){}try{setDefaultPasses();}catch(e){}try{renderPassPcts();}catch(e){}try{recalcT();}catch(e){}try{recalc();}catch(e){}try{tnZsNote();}catch(e){}}
 function setProgMode(m){progMode=m;var s=$('pm_sample'),n=$('pm_new');if(s)s.classList.toggle('on',m==='sample');if(n)n.classList.toggle('on',m==='new');var h=$('pm_hint');if(m==='new'){applyNewBlanks();try{yaThreadFocus();}catch(_e){}if(h)h.textContent='New program — choose the fields marked in red, then Generate and Save.';}else{restoreSampleDefaults();if(h)h.textContent='Sample — edit and study freely. Saving is off; tap New to make your own.';}try{pbNote('p','');}catch(e){}try{refreshJobDefaults();}catch(e){}refreshReq();}
